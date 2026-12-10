@@ -1,28 +1,26 @@
----
-   services:
-     application:
-       container_name: app_cont
-       build: ./app
-       ports:
-         -"1111:80"
-       volumes: 
-         -./app:/var/www
-       depends_on:
-         db:
+services:
+  application:
+    container_name: app_cont
+    build: ./app
+    ports:
+      - "1111:80"
+    volumes:
+      - ./app:/var/www
+    depends_on:
+      - db
 
-      db:
-        container_name: db_cont
-        build: ./db
-        ports:
-          -"3305:3306"
-        volumes:
-          -volume2:/var/lib/mysql
-        environment:
-          MYSQL_ROOT_PASSWORD: "div@123"
-          MYSQL_DATABASE: schoolworks
-          MYSQL_USER: student
-          MYSQL_PASSWORD: studentpass
-
-     volumes:
-        volume2:
-...
+  db:
+    container_name: db_cont
+    build: ./db
+    ports:
+      - "3305:3306"
+    volumes:
+      - volume2:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: "div@123"
+      MYSQL_DATABASE: schoolworkflow
+      MYSQL_USER: student
+      MYSQL_PASSWORD: studentpass
+  
+volumes:
+  volume2:

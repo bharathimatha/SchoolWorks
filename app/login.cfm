@@ -1,7 +1,7 @@
 <cfsetting enablecfoutputonly="false">
 <cfif structKeyExists(form, "email")>
-    <cfset var h = hash(form.password, "SHA-256", "UTF-8")>
-    <cfquery name="u" datasource="#this.datasource#">
+    <cfset h = hash(form.password, "SHA-256", "UTF-8")>
+    <cfquery name="u" datasource="student_workflow">
         SELECT id, email FROM students
         WHERE email = <cfqueryparam value="#trim(form.email)#" cfsqltype="cf_sql_varchar">
           AND password = <cfqueryparam value="#h#" cfsqltype="cf_sql_varchar">

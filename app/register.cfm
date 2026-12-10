@@ -6,14 +6,14 @@
     <cfelseif len(form.password) LT 6>
         <cfset err = "Password must be 6+ characters.">
     <cfelse>
-        <cfquery name="exists" datasource="#this.datasource#">
+        <cfquery name="exists" datasource="student_workflow">
             SELECT id FROM students
             WHERE email = <cfqueryparam value="#trim(form.email)#" cfsqltype="cf_sql_varchar">
         </cfquery>
         <cfif exists.recordCount>
             <cfset err = "Email already registered.">
         <cfelse>
-            <cfquery datasource="#this.datasource#">
+            <cfquery datasource="student_workflow">
                 INSERT INTO students (email, password) VALUES (
                     <cfqueryparam value="#trim(form.email)#" cfsqltype="cf_sql_varchar">,
                     <cfqueryparam value="#hash(form.password,'SHA-256','UTF-8')#" cfsqltype="cf_sql_varchar">
