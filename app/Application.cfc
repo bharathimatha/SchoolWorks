@@ -11,7 +11,7 @@
         class           : "com.mysql.cj.jdbc.Driver",
         bundleName      : "com.mysql.cj",
         bundleVersion   : "8.0.33",
-        connectionString: "jdbc:mysql://db:3306/studentworkflow?useUnicode=true&characterEncoding=UTF-8&serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false",
+        connectionString: "jdbc:mysql://db:3306/schoolworkflow?useUnicode=true&characterEncoding=UTF-8&serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false",
         username        : "student",
         password        : "studentpass"
     }>

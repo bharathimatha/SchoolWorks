@@ -1,7 +1,7 @@
-FROM lucee/lucee5-nginx:latest
+FROM lucee/lucee:6.0-nginx
 EXPOSE 80
 MAINTAINER Divya
-LABEL This is my first image with docker implementing a new Schoolworks application.
+LABEL description="This is my first image with docker implementing a new Schoolworks application."
 COPY . var/www
-RUN chown -r lucee:lucee var/www
+
 
